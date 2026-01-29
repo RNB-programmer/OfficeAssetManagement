@@ -1,0 +1,34 @@
+﻿<Window x:Class="OfficeAssetManagement.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:OfficeAssetManagement"
+        mc:Ignorable="d"
+        Title="Список имущества"  Width="1000" Height="700" WindowStartupLocation="CenterScreen">
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition/>
+            <ColumnDefinition/>
+            <ColumnDefinition/>
+        </Grid.ColumnDefinitions>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="40"/>
+            <RowDefinition/>
+        </Grid.RowDefinitions>
+        <Button Name="AddBtn" Content="Добавить" Click="AddBtn_Click"/>
+        <ListView Grid.ColumnSpan="4" Name="LvNedviga" Grid.Row="1">
+            <ListView.View>
+                <GridView>
+                    <GridViewColumn Header="Название недвижимости" DisplayMemberBinding="{Binding AssetName}"/>
+                    <GridViewColumn Header="Серийный номер" DisplayMemberBinding="{Binding SerialNumber}"/>
+                    <GridViewColumn Header="Дата покупки" DisplayMemberBinding="{Binding PurchaseDate}"/>
+                    <GridViewColumn Header="Цена" DisplayMemberBinding="{Binding Cost}"/>
+                    <GridViewColumn Header="Статус" DisplayMemberBinding="{Binding Status}"/>
+                    <GridViewColumn Header="Текущий департамент" DisplayMemberBinding="{Binding Departments.DepartmentName}"/>
+                    <GridViewColumn Header="Категория недвижимости" DisplayMemberBinding="{Binding AssetCategories.CategoryName}"/>
+                </GridView>
+            </ListView.View>
+        </ListView>
+    </Grid>
+</Window>
